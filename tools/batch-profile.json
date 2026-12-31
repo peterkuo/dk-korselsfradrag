@@ -1,0 +1,59 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "DK-KM-DECIMAL: Strict non-negative round-trip km parser (0.00..1000.00 km, 2 decimal places, ungrouped, unsigned)",
+      "regional": true
+    },
+    "dailyRoundTripKmField": {
+      "kind": "field",
+      "basis": "Daily round-trip commute distance in km (0.00..1000.00, ungrouped, <=2dp)",
+      "regional": true
+    },
+    "commuteDaysField": {
+      "kind": "field",
+      "basis": "Actual physical commute days per year (integer 0..365)",
+      "regional": true
+    },
+    "municipalityTypeField": {
+      "kind": "field",
+      "basis": "Municipality tier enum (standard / outer)",
+      "regional": true
+    },
+    "bridgeCrossingField": {
+      "kind": "field",
+      "basis": "Bridge crossing deduction enum (none / storebaelt / oresund)",
+      "regional": true
+    },
+    "threshold24KmCliff": {
+      "kind": "boundary",
+      "basis": "Ligningsloven § 9 C: 0–24 km = 0 kr./km; 25 km = 1 km × 2.28 kr. = 2.28 kr./day",
+      "regional": true
+    },
+    "tier120KmStandard": {
+      "kind": "boundary",
+      "basis": "Skat.dk 2026: 119 km = 216.60 kr.; 120 km = 218.88 kr.; 121 km = 218.88 + 1.14 = 220.02 kr.",
+      "regional": true
+    }
+  }
+}

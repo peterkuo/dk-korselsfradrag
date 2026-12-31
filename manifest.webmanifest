@@ -1,14 +1,29 @@
 {
-  "name": "DK Kørselsfradrag Calc",
-  "short_name": "Kørselsfradrag",
-  "description": "Offline Denmark Skat commuter deduction (Befordringsfradrag / Rubrik 51) calculator.",
+  "name": "DK Commuter Deduction Calculator (2026)",
+  "short_name": "DK Kørselsfradrag",
+  "description": "Calculate Denmark 2026 commuter tax deduction (Kørselsfradrag / Befordringsfradrag, Rubrik 51) offline with official Skat.dk rates (2.28 / 1.14 kr./km), yderkommuner, and Storebælt / Øresund bridge deductions.",
+  "start_url": "./index.html",
   "scope": "./",
-  "start_url": "./",
   "display": "standalone",
-  "background_color": "#f5f3ec",
-  "theme_color": "#f5f3ec",
+  "background_color": "#f7f7f4",
+  "theme_color": "#b91c1c",
   "icons": [
-    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "./icons/app-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "shellVersion": "1.1.0-shell",
+  "slug": "dk-korselsfradrag",
+  "defaultLang": "da",
+  "accent": "#b91c1c",
+  "accentSoft": "#fef2f2",
+  "hashes": {
+    "calc-shell.js": "b0179bcbbbf1a5904df55312889423a5b1330aedc36fe9255d317654d29b877f",
+    "sw.js": "e6f1ee01d1f5a9c56714b27dd4c27e835fceb93ddfbcc4e67f0aeda0fdeaaf62",
+    "site.js": "ef7e7f78f04754e38f138ab3a32f76a553917c4becee4e10c24395848adbf813",
+    "download.js": "138aafddd15b4fd341b1349878dec07d3b826818f16ce91945756aead16b4ded",
+    "style.css": "5a6c8a1730b69ee704306ce666df4b452930e2cb09b3f3e3f8326e9b115a6dbf"
+  }
+}

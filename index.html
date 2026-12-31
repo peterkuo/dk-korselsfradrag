@@ -1,317 +1,213 @@
 <!doctype html>
-<html lang="en" data-region="DK">
+<html lang="da" data-region="DK">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
-  <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="Denmark Skat commuter deduction (Kørselsfradrag / Befordringsfradrag, Rubrik 51) offline calculator for 2025–2026 including yderkommuner and bridge crossings.">
+  <meta name="theme-color" content="#b91c1c">
+  <meta name="description" content="Calculate Denmark 2026 commuter tax deduction (Kørselsfradrag / Befordringsfradrag, Rubrik 51) offline with official Skat.dk rates (2.28 / 1.14 kr./km), yderkommuner, and Storebælt / Øresund bridge deductions.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="DK Kørselsfradrag Calc">
-  <meta property="og:description" content="Calculate Denmark Skat commuter deduction (Befordringsfradrag / Rubrik 51) offline with 2025–2026 rates, yderkommuner, and bridge crossings.">
-  <title>DK Kørselsfradrag Calc</title>
+  <meta property="og:title" content="DK Kørselsfradrag Beregner (2026)">
+  <meta property="og:description" content="Offline calculator for Denmark 2026 Skat.dk commuter deduction (Befordringsfradrag, Rubrik 51: 2.28 / 1.14 kr./km, yderkommuner, Storebælt &amp; Øresund bridges).">
+  <title>DK Kørselsfradrag Beregner (2026)</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://taione.goatcounter.com; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/app-192.png">
+  <link rel="icon" href="./icons/app-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="./icons/app-180.png">
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-shell.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
   <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
-  <script defer src="./versions.js"></script>
   <!-- /web:head -->
 </head>
 <body>
-  <main>
+  <a class="skip-link" href="#main" data-text="skipToMain">Spring til beregner</a>
+  <main id="main">
     <header class="topbar">
       <div class="brand">
         <div class="title-row">
-          <strong id="appTitle" data-text="appTitle">DK Kørselsfradrag Calc</strong>
-          <span class="region-badge" data-text="regionBadge" dir="ltr">DK</span>
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <path d="M7 15h10M8 11h8M12 7v8" fill="none"></path>
+          </svg>
+          <strong data-text="appName">DK Kørselsfradrag 2026</strong>
         </div>
-        <span class="ver-wrap" dir="ltr">
-          <small id="version"></small>
-          <small class="beta-tag">· Beta</small>
-          <small class="byline">by TaiOne</small>
-        </span>
+        <span class="sub" data-text="appSub">Danmark · Skat.dk Befordringsfradrag (Rubrik 51) · 2,28 / 1,14 kr./km</span>
       </div>
-      <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      <div class="top-actions">
+        <label class="sr-only" for="langSelect" data-text="langLabel">Sprog</label>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="da" selected>Dansk</option>
+          <option value="en">EN</option>
+          <option value="zh-TW">繁體中文</option>
+        </select>
+        <a id="offline" class="btn-ghost" href="./offline.html" download="dk-korselsfradrag-offline.html" data-text="offlineSave" data-title="offlineTitle">Offline-version</a>
+        <button id="aboutBtn" type="button" class="btn-ghost" data-text="about">Om</button>
+      </div>
     </header>
 
-    <div id="lawReviewBanner" class="law-banner" role="status" hidden>
-      <svg class="warn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3z"/><path d="M12 9v5"/><circle cx="12" cy="17.2" r="0.8" fill="currentColor"/></svg>
-      <span data-text="lawReviewWarn"></span>
+    <div class="law-banner" role="note">
+      <span class="law-pill" data-text="lawBadge">Skat.dk 2026 (LL § 9 C): 0–24 km = 0 kr. · 25–120 km = 2,28 kr./km · &gt;120 km = 1,14 kr./km (Yderkommune 2,28 kr./km)</span>
     </div>
 
-    <nav class="tabs" role="tablist" aria-label="Views">
-      <button id="tabCalc" type="button" role="tab" aria-selected="true" aria-controls="panelCalc" data-text="tabCalc">Calculator</button>
-      <button id="tabSummary" type="button" role="tab" aria-selected="false" aria-controls="panelSummary" data-text="tabSummary">Breakdown &amp; Print</button>
-    </nav>
+    <div id="alertHost" class="alert-host" aria-live="polite"></div>
 
-    <div class="workspace">
-      <section id="panelCalc" class="panel is-active" aria-labelledby="tabCalc">
-        <div class="card mobile-summary">
-          <div class="mobile-summary-main">
-            <div>
-              <span class="label" data-text="mobileResultLabel">Annual deduction (Rubrik 51)</span>
-              <output id="mobileHeroOutput" class="mobile-output num" dir="ltr">0.00 kr.</output>
-              <small id="mobileHeroSub" class="muted num" dir="ltr"></small>
-            </div>
-            <button id="viewBreakdownBtn" type="button" class="btn-soft-sm" data-text="viewBreakdownBtn">Details</button>
+    <section class="mobile-summary-strip" aria-label="Kørselsfradrag Summary">
+      <div class="ms-item"><span data-text="msAnnual">Årligt fradrag</span><strong id="msAnnualVal">17.729,28 kr.</strong></div>
+      <div class="ms-item"><span data-text="msDaily">Pr. dag</span><strong id="msDailyVal">82,08 kr.</strong></div>
+      <div class="ms-item"><span data-text="msTax">Skatteværdi</span><strong id="msTaxVal">4.609,61 kr.</strong></div>
+    </section>
+
+    <div class="calc-grid">
+      <section class="panel inputs-panel" aria-labelledby="inputsHeading">
+        <div class="section-head">
+          <h1 id="inputsHeading" data-text="inputsHeading">Transportafstand, dage &amp; bro (2026)</h1>
+          <button id="resetBtn" type="button" class="btn-sm" data-text="resetBtn">Nulstil</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Quick scenarios">
+          <button type="button" class="chip" data-preset="standard60" data-text="presetStandard60">60 km · 216 d.</button>
+          <button type="button" class="chip" data-preset="long160" data-text="presetLong160">160 km · Standard</button>
+          <button type="button" class="chip" data-preset="outer160" data-text="presetOuter160">160 km · Yderkommune</button>
+          <button type="button" class="chip" data-preset="bridgeStorebaelt" data-text="presetBridge">100 km · Storebælt</button>
+        </div>
+
+        <div class="fields-grid">
+          <div class="field">
+            <label for="dailyRoundTripKm" data-text="lblDistance">Daglig afstand tur/retur (km)</label>
+            <input id="dailyRoundTripKm" name="dailyRoundTripKm" type="text" inputmode="decimal" autocomplete="off" value="60.00">
+            <small class="hint" data-text="hintDistance">Samlet daglig transport frem og tilbage (0–1000 km; 0–24 km giver 0 kr.).</small>
+          </div>
+          <div class="field">
+            <label for="commuteDays" data-text="lblDays">Faktiske transportdage / år</label>
+            <input id="commuteDays" name="commuteDays" type="text" inputmode="numeric" autocomplete="off" value="216">
+            <small class="hint" data-text="hintDays">Kun dage med fysisk fremmøde (0–365; ekskl. hjemmearbejde, sygdom og ferie).</small>
+          </div>
+          <div class="field field-wide">
+            <label for="municipalityType" data-text="lblMunicipality">Bopælskommune (&gt;120 km sats)</label>
+            <select id="municipalityType" name="municipalityType">
+              <option value="standard" data-text="muniStandard" selected>Standardkommune</option>
+              <option value="outer" data-text="muniOuter">Yderkommune / småø</option>
+            </select>
+            <small class="hint" data-text="hintMunicipality">Yderkommuner og udvalgte småøer bevarer fuld sats (2,28 kr./km) over 120 km/dag.</small>
+          </div>
+          <div class="field field-wide">
+            <label for="bridgeCrossing" data-text="lblBridge">Brofradrag (bil / MC tur/retur)</label>
+            <select id="bridgeCrossing" name="bridgeCrossing">
+              <option value="none" data-text="bridgeNone" selected>Ingen bro</option>
+              <option value="storebaelt" data-text="bridgeStorebaelt">Storebælt (110 kr./tur)</option>
+              <option value="oresund" data-text="bridgeOresund">Øresund (50 kr./tur)</option>
+            </select>
+            <small class="hint" data-text="hintBridge">Gælder bil/MC pr. passage: Storebælt 220 kr./dag, Øresund 100 kr./dag (kræver afstand &gt; 0 km).</small>
           </div>
         </div>
 
-        <div class="card controls-card">
-          <div class="field">
-            <span class="label" data-text="taxYearLabel">Income tax year</span>
-            <div class="seg-two" role="group" aria-label="Tax year">
-              <button id="year2025Btn" type="button" class="seg-btn" data-year="2025" aria-pressed="true" data-text="year2025">2025 (2.23 / 1.12 kr.)</button>
-              <button id="year2026Btn" type="button" class="seg-btn" data-year="2026" aria-pressed="false" data-text="year2026">2026 (3.17 / 1.59 kr.)</button>
-            </div>
-          </div>
-
-          <div class="field">
-            <div class="field-head">
-              <label for="distanceInput" class="label" data-text="distanceLabel">Commute distance (km)</label>
-              <div class="mini-seg" role="group" aria-label="Distance mode">
-                <button id="modeRoundtripBtn" type="button" class="mini-btn" data-dist-mode="roundtrip" aria-pressed="true" data-text="modeRoundtrip">Round-trip / day</button>
-                <button id="modeOnewayBtn" type="button" class="mini-btn" data-dist-mode="oneway" aria-pressed="false" data-text="modeOneway">One-way (×2)</button>
-              </div>
-            </div>
-            <div class="stepper">
-              <button id="distDown" type="button" aria-label="Decrease distance by 5 km">−5</button>
-              <input id="distanceInput" type="number" size="1" inputmode="decimal" min="0" max="1000" step="any" value="76">
-              <button id="distUp" type="button" aria-label="Increase distance by 5 km">+5</button>
-            </div>
-            <small id="distanceEcho" class="muted num" dir="ltr"></small>
-            <div class="preset-row" role="group" aria-label="Distance presets">
-              <button type="button" class="preset-btn" data-dist="24">24 km</button>
-              <button type="button" class="preset-btn" data-dist="50">50 km</button>
-              <button type="button" class="preset-btn" data-dist="76">76 km</button>
-              <button type="button" class="preset-btn" data-dist="130">130 km</button>
-              <button type="button" class="preset-btn" data-dist="160">160 km</button>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="workdaysInput" class="label" data-text="workdaysLabel">Actual commute workdays / year</label>
-            <div class="stepper">
-              <button id="daysDown" type="button" aria-label="Decrease workdays by 10">−10</button>
-              <input id="workdaysInput" type="number" size="1" inputmode="numeric" min="0" max="366" step="1" value="216">
-              <button id="daysUp" type="button" aria-label="Increase workdays by 10">+10</button>
-            </div>
-            <div class="preset-row" role="group" aria-label="Workdays presets">
-              <button type="button" class="preset-btn" data-days="120">120 d</button>
-              <button type="button" class="preset-btn" data-days="180">180 d</button>
-              <button type="button" class="preset-btn" data-days="200">200 d</button>
-              <button type="button" class="preset-btn" data-days="216">216 d</button>
-              <button type="button" class="preset-btn" data-days="220">220 d</button>
-            </div>
-          </div>
-
-          <details id="extraRules" class="extra-rules">
-            <summary>
-              <span data-text="extraSummary">Exceptions &amp; Date Range (Yderkommune · Bridges · Calendar)</span>
-              <svg class="chev-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-            </summary>
-            <div class="extra-body">
-              <button id="yderkommuneBtn" type="button" class="toggle-row" aria-pressed="false">
-                <svg class="check-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path class="tick" d="M7.5 12.5l3 3 6-6.5"/></svg>
-                <span data-text="yderkommuneLabel">Yderkommune / small island (full rate &gt; 120 km)</span>
-              </button>
-
-              <div class="field">
-                <span class="label" data-text="bridgeLabel">Bridge crossing (Brofradrag, car/MC)</span>
-                <div class="seg-three" role="group" aria-label="Bridge crossing">
-                  <button id="bridgeNoneBtn" type="button" class="seg-btn" data-bridge="none" aria-pressed="true" data-text="bridgeNone">None</button>
-                  <button id="bridgeStorebaeltBtn" type="button" class="seg-btn" data-bridge="storebaelt" aria-pressed="false" data-text="bridgeStorebaelt">Storebælt (110 kr.)</button>
-                  <button id="bridgeOresundBtn" type="button" class="seg-btn" data-bridge="oresund" aria-pressed="false" data-text="bridgeOresund">Øresund (50 kr.)</button>
-                </div>
-              </div>
-
-              <div class="field">
-                <span class="label" data-text="dateRangeTitle">Workdays helper (Mon–Fri, UTC)</span>
-                <div class="date-grid">
-                  <label class="sub-field">
-                    <span data-text="dateStartLabel">From</span>
-                    <input id="dateStart" type="date" size="1" value="2025-01-01" dir="ltr">
-                  </label>
-                  <label class="sub-field">
-                    <span data-text="dateEndLabel">To</span>
-                    <input id="dateEnd" type="date" size="1" value="2025-12-31" dir="ltr">
-                  </label>
-                  <label class="sub-field">
-                    <span data-text="offDaysLabel">Vacation / WFH / sick days</span>
-                    <input id="offDaysInput" type="number" size="1" inputmode="numeric" min="0" max="366" value="45" dir="ltr">
-                  </label>
-                  <button id="applyDatesBtn" type="button" class="btn-apply" data-text="applyDatesBtn">Apply</button>
-                </div>
-              </div>
-            </div>
-          </details>
-
-          <div class="form-actions">
-            <button id="loadSampleBtn" type="button" class="btn-secondary" data-text="loadSample">Load sample</button>
-            <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
+        <div class="storage-bar">
+          <label class="toggle-label">
+            <input id="saveToggle" type="checkbox">
+            <span data-text="saveToggle">Gem i denne browser</span>
+          </label>
+          <div class="clear-controls">
+            <button id="clearSavedBtn" type="button" class="btn-sm" hidden data-text="clearSaved">Slet gemte data</button>
+            <button id="confirmClearBtn" type="button" class="btn-sm btn-danger" hidden data-text="confirmClear">Bekræft sletning?</button>
+            <button id="cancelClearBtn" type="button" class="btn-sm" hidden data-text="cancelBtn">Annuller</button>
           </div>
         </div>
       </section>
 
-      <section id="panelSummary" class="panel right-col" aria-labelledby="tabSummary">
-        <article id="resultSheet" class="card result-card" aria-live="polite">
-          <div class="print-header">
-            <h1 data-text="printHeading">Denmark Commuter Deduction Worksheet (Befordringsfradrag · Rubrik 51)</h1>
-            <p class="print-meta">
-              <span data-text="printSubtitle"></span>
-              <span id="printGenerated"></span>
-            </p>
-          </div>
-
-          <div class="hero-head">
-            <span class="label" data-text="heroLabel">Annual Deduction (TastSelv Rubrik 51)</span>
-            <span id="statusPill" class="status-pill">2025 · Standard</span>
-          </div>
-
-          <output id="heroOutput" dir="ltr">0.00 kr.</output>
-          <div id="heroSub" class="sub-metric" dir="ltr"></div>
-
-          <div class="table-wrap">
-            <table class="bd-table">
-              <thead>
-                <tr>
-                  <th data-text="colBand">Distance Band</th>
-                  <th class="num" data-text="colKmDay">km/day</th>
-                  <th class="num" data-text="colRate">Rate</th>
-                  <th class="num" data-text="colDaily">Daily</th>
-                  <th class="num" data-text="colAnnual">Annual</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td data-text="band0Name">0–24 km (Self-paid)</td>
-                  <td id="b0Km" class="num" dir="ltr">0.0</td>
-                  <td id="b0Rate" class="num" dir="ltr">0.00</td>
-                  <td id="b0Daily" class="num" dir="ltr">0.00</td>
-                  <td id="b0Annual" class="num" dir="ltr">0.00</td>
-                </tr>
-                <tr>
-                  <td data-text="band1Name">25–120 km (Standard)</td>
-                  <td id="b1Km" class="num" dir="ltr">0.0</td>
-                  <td id="b1Rate" class="num" dir="ltr">2.23</td>
-                  <td id="b1Daily" class="num" dir="ltr">0.00</td>
-                  <td id="b1Annual" class="num" dir="ltr">0.00</td>
-                </tr>
-                <tr>
-                  <td data-text="band2Name">&gt;120 km (Long-distance)</td>
-                  <td id="b2Km" class="num" dir="ltr">0.0</td>
-                  <td id="b2Rate" class="num" dir="ltr">1.12</td>
-                  <td id="b2Daily" class="num" dir="ltr">0.00</td>
-                  <td id="b2Annual" class="num" dir="ltr">0.00</td>
-                </tr>
-                <tr id="bridgeRow" hidden>
-                  <td id="bridgeRowName" data-text="bandBridgeName">Bridge (Brofradrag)</td>
-                  <td class="num" dir="ltr">—</td>
-                  <td id="bridgeRate" class="num" dir="ltr">0.00</td>
-                  <td id="bridgeDaily" class="num" dir="ltr">0.00</td>
-                  <td id="bridgeAnnual" class="num" dir="ltr">0.00</td>
-                </tr>
-              </tbody>
-              <tfoot>
-                <tr>
-                  <th data-text="totalRowName">Total Rubrik 51 Deduction</th>
-                  <th id="totalKmDay" class="num" dir="ltr">0.0</th>
-                  <th class="num" dir="ltr">—</th>
-                  <th id="totalDaily" class="num" dir="ltr">0.00</th>
-                  <th id="totalAnnual" class="num accent-text" dir="ltr">0.00</th>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
-
+      <section class="panel results-panel" aria-labelledby="resultsHeading">
+        <div class="section-head">
+          <h2 id="resultsHeading" data-text="resultsHeading">Opgørelse af kørselsfradrag (2026)</h2>
           <div class="action-row">
-            <button id="copySummaryBtn" type="button" class="btn-secondary">
-              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span data-text="copySummary">Copy summary</span>
-            </button>
-            <button id="exportCsvBtn" type="button" class="btn-secondary">
-              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
-              <span data-text="exportCsv">Export CSV</span>
-            </button>
-            <button id="printBtn" type="button" class="btn-primary">
-              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>
-              <span data-text="printPdf">Print / PDF</span>
-            </button>
+            <button id="copyBtn" type="button" class="btn-sm" data-text="copyBtn">Kopiér</button>
+            <button id="csvBtn" type="button" class="btn-sm" data-text="csvBtn">CSV-eksport</button>
+            <button id="shareBtn" type="button" class="btn-sm" data-text="shareBtn">Del</button>
+            <button id="printBtn" type="button" class="btn-sm" data-text="printBtn">Udskriv A4</button>
           </div>
+        </div>
 
-          <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
-        </article>
+        <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi kpi-primary">
+            <span class="kpi-label" data-text="kpiAnnual">Årligt fradrag (Rubrik 51)</span>
+            <strong id="kpiAnnualVal" class="kpi-value">17.729,28 kr.</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiDaily">Samlet fradrag pr. dag</span>
+            <strong id="kpiDailyVal" class="kpi-value">82,08 kr.</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiTax">Skønnet skatteværdi (~26 %)</span>
+            <strong id="kpiTaxVal" class="kpi-value">4.609,61 kr.</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiDedKm">Fradragsberettiget km / dag</span>
+            <strong id="kpiDedKmVal" class="kpi-value">36,00 km</strong>
+          </div>
+        </div>
+
+        <div class="breakdown-block">
+          <h3 data-text="breakdownHeading">Lovpligtig beregningsoversigt (Ligningsloven § 9 C · 2026)</h3>
+          <dl class="kv-list">
+            <div><dt data-text="rowBand1">25–120 km (2,28 kr./km pr. dag)</dt><dd id="rowBand1Val">—</dd></div>
+            <div><dt data-text="rowBand2">&gt;120 km (1,14 / 2,28 kr./km pr. dag)</dt><dd id="rowBand2Val">—</dd></div>
+            <div><dt data-text="rowDailyKm">Dagligt kilometerfradrag</dt><dd id="rowDailyKmVal">—</dd></div>
+            <div><dt data-text="rowDailyBridge">Dagligt brofradrag (tur/retur)</dt><dd id="rowDailyBridgeVal">—</dd></div>
+            <div><dt data-text="rowAnnualKm">Årligt kilometerfradrag</dt><dd id="rowAnnualKmVal">—</dd></div>
+            <div><dt data-text="rowAnnualBridge">Årligt brofradrag</dt><dd id="rowAnnualBridgeVal">—</dd></div>
+            <div><dt data-text="rowAnnualTotal">Samlet årligt fradrag (Rubrik 51)</dt><dd id="rowAnnualTotalVal">—</dd></div>
+            <div><dt data-text="rowTaxSaving">Skønnet skattebesparelse (~26 %)</dt><dd id="rowTaxSavingVal">—</dd></div>
+          </dl>
+        </div>
+
+        <p id="toastStatus" class="toast-status" role="status" aria-live="polite"></p>
+        <div id="manualCopyBox" class="manual-copy-box" hidden>
+          <div class="section-head">
+            <label for="manualCopyArea" data-text="manualCopyLabel">Udklipsholder blokeret — markér og kopiér teksten herunder:</label>
+            <button id="closeManualCopyBtn" type="button" class="btn-sm" data-text="close">Luk</button>
+          </div>
+          <textarea id="manualCopyArea" readonly rows="4"></textarea>
+        </div>
       </section>
     </div>
+
+    <section class="panel sources-panel" aria-labelledby="sourcesHeading">
+      <h2 id="sourcesHeading" data-text="sourcesHeading">Retsgrundlag (2026) &amp; forbehold</h2>
+      <p class="caveat" data-text="caveatText"></p>
+      <ul class="source-list">
+        <li><a href="https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag" target="_blank" rel="noopener noreferrer">Skattestyrelsen (Skat.dk) — Kørselsfradrag / Befordringsfradrag 2026 (2,28 kr./km &amp; 1,14 kr./km)</a></li>
+        <li><a href="https://www.retsinformation.dk/" target="_blank" rel="noopener noreferrer">Retsinformation (Skatteministeriet) — Ligningsloven § 9 C (Befordringsfradrag, Yderkommuner &amp; Brofradrag)</a></li>
+      </ul>
+    </section>
   </main>
 
-  <dialog aria-labelledby="guide">
-    <form method="dialog">
-      <h2 id="guide" data-text="help">Help &amp; Tax Rules</h2>
-      <button id="close" aria-label="Close">×</button>
-    </form>
-
-    <div class="dialog-top-controls">
-      <div class="lang-row">
-        <label for="language" data-text="language">Language</label>
-        <select id="language" aria-label="Language"></select>
-      </div>
-      <button id="share" type="button" data-text="share">Share</button>
+  <dialog id="aboutDialog" aria-labelledby="aboutTitle">
+    <div class="dialog-head">
+      <h2 id="aboutTitle" data-text="about">Om</h2>
+      <button id="closeAboutBtn" type="button" class="btn-sm" data-text="close">Luk</button>
     </div>
-
-    <section class="help-section">
-      <h3 data-text="rulesHeading">Denmark Befordringsfradrag Rules (2025–2026)</h3>
-      <p data-text="rulesBody1"></p>
-      <p data-text="rulesBody2"></p>
-    </section>
-
-    <section class="help-section">
-      <h3 data-text="regionHeading">Applicable Region &amp; Disclaimer</h3>
-      <p data-text="regionNotice"></p>
-    </section>
-
+    <p data-text="aboutBody"></p>
+    <p class="meta-line">Rule Set: <code>dk-korselsfradrag-2026</code> · <span id="activeVersion">v002</span> · <a href="./LICENSE" dir="ltr">MIT License</a> · <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer">webApps</a></p>
     <!-- web:install -->
-    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
-    <p data-text="browserUpdates"></p>
-    <span id="updateStatus" role="status"></span>
-    <a id="offline" href="./offline.html" download="dk-korselsfradrag.html">
-      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
-    </a>
-    <p data-text="downloadHelp"></p>
-    <details id="versions">
-      <summary data-text="pastTitle">Version history</summary>
-      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
-      <p data-text="pastHint"></p>
-      <p id="versionNotice" role="status" hidden></p>
-      <ul id="pastVersions"></ul>
-      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
-    </details>
-    <h3>iPhone / iPad</h3>
-    <p data-text="installApple"></p>
-    <h3>Android</h3>
-    <p data-text="installAndroid"></p>
+    <div class="update-row">
+      <span data-text="browserUpdates">Automatiske onlineopdateringer</span>
+      <button id="update" type="button" class="btn-sm" hidden data-text="checkUpdate">Tjek for opdateringer</button>
+      <span id="updateStatus" role="status" aria-live="polite"></span>
+    </div>
+    <div id="versions" hidden>
+      <p id="versionNotice"></p>
+      <div id="pastVersions"></div>
+      <button id="allVersions" type="button" class="btn-sm" hidden></button>
+    </div>
     <!-- /web:install -->
-
-    <footer>
-      <p data-text="author"></p>
-      <div class="footer-links">
-        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
-        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=dk-korselsfradrag&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
-        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
-      </div>
-    </footer>
   </dialog>
-
-  <div id="toast" popover="manual" role="status" aria-live="polite">
-    <span id="toastText"></span>
-    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
-  </div>
 </body>
 </html>

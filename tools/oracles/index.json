@@ -1,0 +1,1100 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "dk-korselsfradrag",
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1,000.00",
+        null
+      ],
+      "min": "0",
+      "max": "100000",
+      "extra": [
+        [
+          "0",
+          0
+        ],
+        [
+          "24",
+          2400
+        ],
+        [
+          "60.00",
+          6000
+        ],
+        [
+          "120.50",
+          12050
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "60.123",
+          null
+        ]
+      ],
+      "basis": "DK-KM-DECIMAL: Strict non-negative round-trip km parser (0.00..1000.00 km, 2 decimal places, ungrouped, unsigned)"
+    },
+    "fields": {
+      "dailyRoundTripKmField": {
+        "field": "dailyRoundTripKm",
+        "outputId": "dailyDedDkk",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "120.00",
+          21888
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "1000.01",
+            null
+          ],
+          [
+            "1,000.00",
+            null
+          ],
+          [
+            "60.123",
+            null
+          ]
+        ],
+        "basis": "Daily round-trip commute distance in km (0.00..1000.00, ungrouped, <=2dp)"
+      },
+      "commuteDaysField": {
+        "field": "commuteDays",
+        "outputId": "annualDedDkk",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "200",
+          1641600
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "366",
+            null
+          ],
+          [
+            "200.5",
+            null
+          ]
+        ],
+        "basis": "Actual physical commute days per year (integer 0..365)"
+      },
+      "municipalityTypeField": {
+        "field": "municipalityType",
+        "outputId": "dailyDedDkk",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "outer",
+          8208
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "yderkommune",
+            null
+          ],
+          [
+            "island",
+            null
+          ]
+        ],
+        "basis": "Municipality tier enum (standard / outer)"
+      },
+      "bridgeCrossingField": {
+        "field": "bridgeCrossing",
+        "outputId": "dailyBridgeDkk",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "storebaelt",
+          22000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "ferry",
+            null
+          ],
+          [
+            "greatbelt",
+            null
+          ]
+        ],
+        "basis": "Bridge crossing deduction enum (none / storebaelt / oresund)"
+      }
+    },
+    "boundaries": {
+      "threshold24KmCliff": {
+        "field": "dailyRoundTripKm",
+        "outputId": "dailyKmDedDkk",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "23.00",
+          0
+        ],
+        "at": [
+          "24.00",
+          0
+        ],
+        "after": [
+          "25.00",
+          228
+        ],
+        "basis": "Ligningsloven § 9 C: 0–24 km = 0 kr./km; 25 km = 1 km × 2.28 kr. = 2.28 kr./day"
+      },
+      "tier120KmStandard": {
+        "field": "dailyRoundTripKm",
+        "outputId": "dailyKmDedDkk",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "119.00",
+          21660
+        ],
+        "at": [
+          "120.00",
+          21888
+        ],
+        "after": [
+          "121.00",
+          22002
+        ],
+        "basis": "Skat.dk 2026: 119 km = 216.60 kr.; 120 km = 218.88 kr.; 121 km = 218.88 + 1.14 = 220.02 kr."
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "O01",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "24.00",
+        "commuteDays": "216",
+        "municipalityType": "standard",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyKmDedDkk": 0,
+        "dailyBridgeDkk": 0,
+        "dailyDedDkk": 0,
+        "annualKmDedDkk": 0,
+        "annualBridgeDkk": 0,
+        "annualDedDkk": 0,
+        "estTaxSavingDkk": 0,
+        "deductibleKm100": 0,
+        "qualifiesDistance": false
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 1: 24 km round-trip at threshold -> DKK 0 — 24 km <= 24 km threshold -> 0 kr."
+      ]
+    },
+    {
+      "id": "O02",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "60.00",
+        "commuteDays": "216",
+        "municipalityType": "standard",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyKmDedDkk": 8208,
+        "dailyBridgeDkk": 0,
+        "dailyDedDkk": 8208,
+        "annualKmDedDkk": 1772928,
+        "annualBridgeDkk": 0,
+        "annualDedDkk": 1772928,
+        "estTaxSavingDkk": 460961,
+        "deductibleKm100": 3600,
+        "qualifiesDistance": true
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Default & LAW-SPEC Case 2: 60 km, 216 days, standard -> 82.08/day, 17,729.28/yr, 4,609.61 tax — (60-24)*2.28=82.08; *216=17729.28; *26%=4609.61"
+      ]
+    },
+    {
+      "id": "O03",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "120.00",
+        "commuteDays": "200",
+        "municipalityType": "standard",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyKmDedDkk": 21888,
+        "dailyDedDkk": 21888,
+        "annualDedDkk": 4377600,
+        "estTaxSavingDkk": 1138176,
+        "deductibleKm100": 9600,
+        "qualifiesDistance": true
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 3: 120 km exact, 200 days -> 218.88/day, 43,776.00/yr — 96*2.28=218.88; *200=43776.00; *26%=11381.76"
+      ]
+    },
+    {
+      "id": "O04",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "160.00",
+        "commuteDays": "200",
+        "municipalityType": "standard",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyBand1Dkk": 21888,
+        "dailyBand2Dkk": 4560,
+        "dailyKmDedDkk": 26448,
+        "dailyDedDkk": 26448,
+        "annualDedDkk": 5289600,
+        "estTaxSavingDkk": 1375296,
+        "deductibleKm100": 13600,
+        "qualifiesDistance": true
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 4: 160 km standard, 200 days -> 264.48/day, 52,896.00/yr — 96*2.28 + 40*1.14 = 218.88 + 45.60 = 264.48; *200=52896.00"
+      ]
+    },
+    {
+      "id": "O05",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "160.00",
+        "commuteDays": "200",
+        "municipalityType": "outer",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyBand1Dkk": 21888,
+        "dailyBand2Dkk": 9120,
+        "dailyKmDedDkk": 31008,
+        "dailyDedDkk": 31008,
+        "annualDedDkk": 6201600,
+        "estTaxSavingDkk": 1612416,
+        "deductibleKm100": 13600,
+        "qualifiesDistance": true
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 5: 160 km outer municipality, 200 days -> 310.08/day, 62,016.00/yr — 96*2.28 + 40*2.28 = 310.08; *200=62016.00"
+      ]
+    },
+    {
+      "id": "O06",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "0.00",
+        "commuteDays": "216",
+        "municipalityType": "standard",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyKmDedDkk": 0,
+        "dailyBridgeDkk": 0,
+        "dailyDedDkk": 0,
+        "annualDedDkk": 0,
+        "estTaxSavingDkk": 0,
+        "qualifiesDistance": false
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Zero distance: 0 km -> DKK 0 — 0 km -> 0 kr."
+      ]
+    },
+    {
+      "id": "O07",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "0.00",
+        "commuteDays": "216",
+        "municipalityType": "standard",
+        "bridgeCrossing": "storebaelt"
+      },
+      "expected": {
+        "dailyKmDedDkk": 0,
+        "dailyBridgeDkk": 0,
+        "dailyDedDkk": 0,
+        "annualDedDkk": 0,
+        "estTaxSavingDkk": 0,
+        "qualifiesDistance": false
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Zero distance with Storebaelt bridge -> DKK 0 (no commute) — 0 km disables bridge deduction"
+      ]
+    },
+    {
+      "id": "O08",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "23.99",
+        "commuteDays": "216",
+        "municipalityType": "standard",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyKmDedDkk": 0,
+        "dailyDedDkk": 0,
+        "annualDedDkk": 0,
+        "deductibleKm100": 0,
+        "qualifiesDistance": false
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Just below threshold: 23.99 km -> DKK 0 — 23.99 <= 24 -> 0 kr."
+      ]
+    },
+    {
+      "id": "O09",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "24.01",
+        "commuteDays": "100",
+        "municipalityType": "standard",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyKmDedDkk": 2,
+        "dailyDedDkk": 2,
+        "annualDedDkk": 200,
+        "estTaxSavingDkk": 52,
+        "deductibleKm100": 1,
+        "qualifiesDistance": true
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Just above threshold: 24.01 km, 100 days -> 0.02/day, 2.00/yr — 0.01*2.28=0.0228 -> 0.02; *100=2.00"
+      ]
+    },
+    {
+      "id": "O10",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "25.00",
+        "commuteDays": "216",
+        "municipalityType": "standard",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyKmDedDkk": 228,
+        "dailyDedDkk": 228,
+        "annualDedDkk": 49248,
+        "estTaxSavingDkk": 12804,
+        "deductibleKm100": 100,
+        "qualifiesDistance": true
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "First full deductible km: 25 km, 216 days -> 2.28/day, 492.48/yr — 1*2.28=2.28; *216=492.48; *26%=128.0448->128.04"
+      ]
+    },
+    {
+      "id": "O11",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "119.00",
+        "commuteDays": "200",
+        "municipalityType": "standard",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyKmDedDkk": 21660,
+        "annualDedDkk": 4332000,
+        "estTaxSavingDkk": 1126320,
+        "deductibleKm100": 9500,
+        "qualifiesDistance": true
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Below band 2 cap: 119 km, 200 days -> 216.60/day, 43,320.00/yr — 95*2.28=216.60; *200=43320.00"
+      ]
+    },
+    {
+      "id": "O12",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "121.00",
+        "commuteDays": "200",
+        "municipalityType": "standard",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyBand1Dkk": 21888,
+        "dailyBand2Dkk": 114,
+        "dailyKmDedDkk": 22002,
+        "annualDedDkk": 4400400,
+        "estTaxSavingDkk": 1144104,
+        "deductibleKm100": 9700,
+        "qualifiesDistance": true
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Above band 2 cap (standard): 121 km, 200 days -> 220.02/day, 44,004.00/yr — 218.88 + 1.14 = 220.02; *200=44004.00"
+      ]
+    },
+    {
+      "id": "O13",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "121.00",
+        "commuteDays": "200",
+        "municipalityType": "outer",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyBand1Dkk": 21888,
+        "dailyBand2Dkk": 228,
+        "dailyKmDedDkk": 22116,
+        "annualDedDkk": 4423200,
+        "estTaxSavingDkk": 1150032,
+        "deductibleKm100": 9700,
+        "qualifiesDistance": true
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Above band 2 cap (outer): 121 km, 200 days -> 221.16/day, 44,232.00/yr — 218.88 + 2.28 = 221.16; *200=44232.00"
+      ]
+    },
+    {
+      "id": "O14",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "120.00",
+        "commuteDays": "200",
+        "municipalityType": "outer",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyKmDedDkk": 21888,
+        "annualDedDkk": 4377600,
+        "estTaxSavingDkk": 1138176
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Outer municipality at 120 km -> identical to standard (218.88/day) — Outer rate only differs above 120 km"
+      ]
+    },
+    {
+      "id": "O15",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "60.00",
+        "commuteDays": "216",
+        "municipalityType": "outer",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyKmDedDkk": 8208,
+        "annualDedDkk": 1772928,
+        "estTaxSavingDkk": 460961
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Outer municipality at 60 km -> identical to standard (82.08/day) — 60 km <= 120 km -> same 2.28 kr/km"
+      ]
+    },
+    {
+      "id": "O16",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "24.00",
+        "commuteDays": "216",
+        "municipalityType": "outer",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyKmDedDkk": 0,
+        "annualDedDkk": 0,
+        "estTaxSavingDkk": 0,
+        "qualifiesDistance": false
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Outer municipality at 24 km -> DKK 0 — 24 km threshold applies to outer municipalities"
+      ]
+    },
+    {
+      "id": "O17",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "60.00",
+        "commuteDays": "0",
+        "municipalityType": "standard",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyKmDedDkk": 8208,
+        "dailyDedDkk": 8208,
+        "annualDedDkk": 0,
+        "estTaxSavingDkk": 0,
+        "qualifiesDistance": true
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Zero commute days: 60 km, 0 days -> daily 82.08, annual 0 — 82.08 * 0 = 0"
+      ]
+    },
+    {
+      "id": "O18",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "60.00",
+        "commuteDays": "1",
+        "municipalityType": "standard",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyKmDedDkk": 8208,
+        "annualDedDkk": 8208,
+        "estTaxSavingDkk": 2134
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Single commute day: 60 km, 1 day -> annual 82.08, tax 21.34 — 82.08 * 1 = 82.08; *26%=21.3408->21.34"
+      ]
+    },
+    {
+      "id": "O19",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "60.00",
+        "commuteDays": "365",
+        "municipalityType": "standard",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyKmDedDkk": 8208,
+        "annualDedDkk": 2995920,
+        "estTaxSavingDkk": 778939
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Max commute days (365): 60 km, 365 days -> 29,959.20/yr — 82.08 * 365 = 29959.20; *26%=7789.392->7789.39"
+      ]
+    },
+    {
+      "id": "O20",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "50.50",
+        "commuteDays": "200",
+        "municipalityType": "standard",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyKmDedDkk": 6042,
+        "annualDedDkk": 1208400,
+        "estTaxSavingDkk": 314184,
+        "deductibleKm100": 2650
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Fractional distance: 50.50 km, 200 days -> 60.42/day, 12,084.00/yr — 26.5*2.28=60.42; *200=12084.00"
+      ]
+    },
+    {
+      "id": "O21",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "24.50",
+        "commuteDays": "100",
+        "municipalityType": "standard",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyKmDedDkk": 114,
+        "annualDedDkk": 11400,
+        "estTaxSavingDkk": 2964,
+        "deductibleKm100": 50
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Fractional distance: 24.50 km, 100 days -> 1.14/day, 114.00/yr — 0.5*2.28=1.14; *100=114.00"
+      ]
+    },
+    {
+      "id": "O22",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "120.50",
+        "commuteDays": "100",
+        "municipalityType": "standard",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyBand1Dkk": 21888,
+        "dailyBand2Dkk": 57,
+        "dailyKmDedDkk": 21945,
+        "annualDedDkk": 2194500,
+        "estTaxSavingDkk": 570570
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Fractional above 120 km: 120.50 km, 100 days -> 219.45/day — 218.88 + 0.5*1.14 = 219.45"
+      ]
+    },
+    {
+      "id": "O23",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "120.25",
+        "commuteDays": "100",
+        "municipalityType": "standard",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyBand1Dkk": 21888,
+        "dailyBand2Dkk": 29,
+        "dailyKmDedDkk": 21917,
+        "annualDedDkk": 2191700,
+        "estTaxSavingDkk": 569842
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "HALF_UP tie check: 120.25 km, 100 days -> 0.25*1.14=0.285->0.29 -> 219.17/day — 0.25*1.14=0.285 HALF_UP=0.29; 218.88+0.29=219.17"
+      ]
+    },
+    {
+      "id": "O24",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "60.00",
+        "commuteDays": "216",
+        "municipalityType": "standard",
+        "bridgeCrossing": "storebaelt"
+      },
+      "expected": {
+        "dailyKmDedDkk": 8208,
+        "dailyBridgeDkk": 22000,
+        "dailyDedDkk": 30208,
+        "annualKmDedDkk": 1772928,
+        "annualBridgeDkk": 4752000,
+        "annualDedDkk": 6524928,
+        "estTaxSavingDkk": 1696481
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Storebaelt bridge: 60 km, 216 days -> +220/day = 302.08/day, 65,249.28/yr — 82.08 + 220 = 302.08; *216=65249.28"
+      ]
+    },
+    {
+      "id": "O25",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "60.00",
+        "commuteDays": "216",
+        "municipalityType": "standard",
+        "bridgeCrossing": "oresund"
+      },
+      "expected": {
+        "dailyKmDedDkk": 8208,
+        "dailyBridgeDkk": 10000,
+        "dailyDedDkk": 18208,
+        "annualKmDedDkk": 1772928,
+        "annualBridgeDkk": 2160000,
+        "annualDedDkk": 3932928,
+        "estTaxSavingDkk": 1022561
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Oresund bridge: 60 km, 216 days -> +100/day = 182.08/day, 39,329.28/yr — 82.08 + 100 = 182.08; *216=39329.28"
+      ]
+    },
+    {
+      "id": "O26",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "24.00",
+        "commuteDays": "200",
+        "municipalityType": "standard",
+        "bridgeCrossing": "storebaelt"
+      },
+      "expected": {
+        "dailyKmDedDkk": 0,
+        "dailyBridgeDkk": 22000,
+        "dailyDedDkk": 22000,
+        "annualKmDedDkk": 0,
+        "annualBridgeDkk": 4400000,
+        "annualDedDkk": 4400000,
+        "estTaxSavingDkk": 1144000,
+        "qualifiesDistance": false
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Storebaelt bridge at 24 km threshold: 0 km + 220 bridge = 44,000/yr — 24 km -> 0 mileage + 220*200=44000 bridge"
+      ]
+    },
+    {
+      "id": "O27",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "160.00",
+        "commuteDays": "200",
+        "municipalityType": "standard",
+        "bridgeCrossing": "oresund"
+      },
+      "expected": {
+        "dailyKmDedDkk": 26448,
+        "dailyBridgeDkk": 10000,
+        "dailyDedDkk": 36448,
+        "annualKmDedDkk": 5289600,
+        "annualBridgeDkk": 2000000,
+        "annualDedDkk": 7289600,
+        "estTaxSavingDkk": 1895296
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Oresund bridge + 160 km standard, 200 days -> 364.48/day, 72,896.00/yr — 264.48 + 100 = 364.48; *200=72896.00"
+      ]
+    },
+    {
+      "id": "O28",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "160.00",
+        "commuteDays": "200",
+        "municipalityType": "outer",
+        "bridgeCrossing": "storebaelt"
+      },
+      "expected": {
+        "dailyKmDedDkk": 31008,
+        "dailyBridgeDkk": 22000,
+        "dailyDedDkk": 53008,
+        "annualKmDedDkk": 6201600,
+        "annualBridgeDkk": 4400000,
+        "annualDedDkk": 10601600,
+        "estTaxSavingDkk": 2756416
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Storebaelt bridge + 160 km outer, 200 days -> 530.08/day, 106,016.00/yr — 310.08 + 220 = 530.08; *200=106016.00"
+      ]
+    },
+    {
+      "id": "O29",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "50.00",
+        "commuteDays": "216",
+        "municipalityType": "standard",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyKmDedDkk": 5928,
+        "annualDedDkk": 1280448,
+        "estTaxSavingDkk": 332916
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Copenhagen suburb 50 km, 216 days -> 59.28/day, 12,804.48/yr — 26*2.28=59.28; *216=12804.48; *26%=3329.16"
+      ]
+    },
+    {
+      "id": "O30",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "80.00",
+        "commuteDays": "120",
+        "municipalityType": "standard",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyKmDedDkk": 12768,
+        "annualDedDkk": 1532160,
+        "estTaxSavingDkk": 398362
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Hybrid worker 80 km, 120 days -> 127.68/day, 15,321.60/yr — 56*2.28=127.68; *120=15321.60; *26%=3983.616->3983.62"
+      ]
+    },
+    {
+      "id": "O31",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "200.00",
+        "commuteDays": "220",
+        "municipalityType": "standard",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyBand1Dkk": 21888,
+        "dailyBand2Dkk": 9120,
+        "dailyKmDedDkk": 31008,
+        "annualDedDkk": 6821760,
+        "estTaxSavingDkk": 1773658
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Long commute 200 km, 220 days, standard -> 310.08/day, 68,217.60/yr — 218.88+91.20=310.08; *220=68217.60"
+      ]
+    },
+    {
+      "id": "O32",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "200.00",
+        "commuteDays": "220",
+        "municipalityType": "outer",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyBand1Dkk": 21888,
+        "dailyBand2Dkk": 18240,
+        "dailyKmDedDkk": 40128,
+        "annualDedDkk": 8828160,
+        "estTaxSavingDkk": 2295322
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Long commute 200 km, 220 days, outer -> 401.28/day, 88,281.60/yr — 218.88+182.40=401.28; *220=88281.60"
+      ]
+    },
+    {
+      "id": "O33",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "1000.00",
+        "commuteDays": "200",
+        "municipalityType": "standard",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyBand1Dkk": 21888,
+        "dailyBand2Dkk": 100320,
+        "dailyKmDedDkk": 122208,
+        "annualDedDkk": 24441600,
+        "estTaxSavingDkk": 6354816
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Max distance 1000 km, 200 days, standard -> 1,222.08/day, 244,416.00/yr — 218.88 + 880*1.14 = 1222.08; *200=244416.00"
+      ]
+    },
+    {
+      "id": "O34",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-01-01",
+      "ruleVersion": "dk-korselsfradrag-2026",
+      "input": {
+        "dailyRoundTripKm": "76.00",
+        "commuteDays": "216",
+        "municipalityType": "standard",
+        "bridgeCrossing": "none"
+      },
+      "expected": {
+        "dailyKmDedDkk": 11856,
+        "annualDedDkk": 2560896,
+        "estTaxSavingDkk": 665833
+      },
+      "sourceRefs": [
+        "https://skat.dk/borger/fradrag/koerselsfradrag/koerselsfradrag-befordringsfradrag"
+      ],
+      "derivation": [
+        "Effective start date 2026-01-01: 76 km, 216 days -> 118.56/day, 25,608.96/yr — 52*2.28=118.56; *216=25608.96; *26%=6658.33"
+      ]
+    }
+  ]
+}

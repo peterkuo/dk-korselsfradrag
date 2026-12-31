@@ -1,0 +1,64 @@
+{
+  "slug": "dk-korselsfradrag",
+  "region": "DK",
+  "modelFamily": "M04",
+  "defaultLang": "da",
+  "themeColor": "#b91c1c",
+  "bgColor": "#f7f7f4",
+  "displayNameEn": "DK Commuter Deduction Calculator (2026)",
+  "displayNameZh": "丹麥通勤里程扣除額試算（2026）",
+  "shortName": "DK Kørselsfradrag",
+  "descriptionEn": "Calculate Denmark 2026 commuter tax deduction (Kørselsfradrag / Befordringsfradrag, Rubrik 51) offline with official Skat.dk rates (2.28 / 1.14 kr./km), yderkommuner, and Storebælt / Øresund bridge deductions.",
+  "langs": ["da", "en", "zh-TW"],
+  "presets": {
+    "standard60": {
+      "dailyRoundTripKm": "60.00",
+      "commuteDays": "216",
+      "municipalityType": "standard",
+      "bridgeCrossing": "none"
+    },
+    "long160": {
+      "dailyRoundTripKm": "160.00",
+      "commuteDays": "200",
+      "municipalityType": "standard",
+      "bridgeCrossing": "none"
+    },
+    "outer160": {
+      "dailyRoundTripKm": "160.00",
+      "commuteDays": "200",
+      "municipalityType": "outer",
+      "bridgeCrossing": "none"
+    },
+    "bridgeStorebaelt": {
+      "dailyRoundTripKm": "100.00",
+      "commuteDays": "200",
+      "municipalityType": "standard",
+      "bridgeCrossing": "storebaelt"
+    }
+  },
+  "directoryNames": {
+    "en": "DK Commuter Deduction (Denmark)",
+    "zh-TW": "丹麥通勤里程扣除額試算（丹麥）",
+    "zh-CN": "丹麦通勤里程扣除额试算（丹麦）",
+    "ja": "デンマーク通勤控除計算（デンマーク）",
+    "ko": "덴마크 출퇴근 공제 계산기 (덴마크)",
+    "es": "Deducción por desplazamiento (Dinamarca)",
+    "pt": "Dedução de deslocamento (Dinamarca)",
+    "fr": "Déduction trajet domicile-travail (Danemark)",
+    "de": "Pendlerpauschale Dänemark (DK)",
+    "it": "Detrazione pendolari Danimarca (DK)",
+    "ru": "Налоговый вычет за проезд (Дания)",
+    "tr": "Yol Gideri İndirimi Hesaplayıcı (Danimarka)",
+    "ar": "خصم تنقلات العمل الضريبي (الدنمارك)",
+    "hi": "डेनमार्क आवागमन कर कटौती कैलकुलेटर",
+    "bn": "ডেনমার্ক যাতায়াত কর ছাড় ক্যালকুলেটর",
+    "id": "Kalkulator Potongan Pajak Komuter (Denmark)",
+    "vi": "Tính khấu trừ đi lại Đan Mạch (DK)",
+    "th": "คำนวณหักลดหย่อนค่าเดินทาง (เดนมาร์ก)"
+  },
+  "lawScopeZh": "丹麥 2026 通勤里程扣除額（Kørselsfradrag / Befordringsfradrag，Ligningsloven § 9 C：25–120 km 2.28 kr/km、>120 km 1.14 kr/km 或偏鄉 2.28 kr/km、Storebælt／Øresund 過橋扣除與約 26% 節稅估值）之桌機雙欄、手機觸控與 A4 列印",
+  "taskSummaryZh": "丹麥 2026 通勤里程扣除額（Kørselsfradrag）即時試算、情境預設、CSV 匯出與 A4 列印",
+  "phoneMinimumZh": "觸控目標 ≥ 44px，首屏即見 3 項核心 KPI 指標（年度扣除額、每日扣除額、預估節稅約 26%）與完整明細",
+  "phoneReasonZh": "行動裝置快速試算丹麥 2026 官方 Skat.dk 通勤扣除額（Rubrik 51）與過橋扣除",
+  "desktopReasonZh": "桌面瀏覽器核對丹麥 2026 Skat.dk 費率分段、偏鄉優惠、過橋扣除明細與列印存檔"
+}
