@@ -87,7 +87,8 @@ const messages = {
     latest: 'Allerede opdateret.',
     updated: 'Opdatering klar — genindlæs for at anvende.',
     updateFailed: 'Kunne ikke tjekke for opdateringer.',
-    fixedVersion: 'Fast offline-version (opdateres ikke automatisk).'
+    fixedVersion: 'Fast offline-version (opdateres ikke automatisk).',
+    shareApp: "Del denne app"
   },
   en: {
     title: 'DK Commuter Deduction Calculator (2026)',
@@ -175,7 +176,8 @@ const messages = {
     latest: 'Already up to date.',
     updated: 'Update saved — reload to apply.',
     updateFailed: 'Update check failed.',
-    fixedVersion: 'Fixed offline HTML snapshot (does not auto-update).'
+    fixedVersion: 'Fixed offline HTML snapshot (does not auto-update).',
+    shareApp: "Share this app"
   },
   'zh-TW': {
     title: '丹麥通勤里程扣除額試算（2026）',
@@ -263,7 +265,8 @@ const messages = {
     latest: '已是最新版本。',
     updated: '已下載更新 — 重新整理即可套用。',
     updateFailed: '檢查更新失敗。',
-    fixedVersion: '固定離線版 HTML（不會自動更新）。'
+    fixedVersion: '固定離線版 HTML（不會自動更新）。',
+    shareApp: "分享這個 App"
   }
 };
 
